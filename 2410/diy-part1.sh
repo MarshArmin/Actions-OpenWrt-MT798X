@@ -58,6 +58,16 @@ UPDATE_PACKAGE "helloworld-ssrp" "fw876/helloworld" "master"
 UPDATE_PACKAGE "homeproxy" "VIKINGYFY/homeproxy" "main"
 UPDATE_PACKAGE "momo" "nikkinikki-org/OpenWrt-momo" "main"
 UPDATE_PACKAGE "nikki" "nikkinikki-org/OpenWrt-nikki" "v1.26.2"
+# nikki依赖yq，padavanonly 24.10 packages feed缺失，补克隆官方packages的utils/yq
+if [ ! -d feeds/packages/utils/yq ]; then
+	git clone --depth=1 --single-branch --branch openwrt-24.10 --filter=blob:none --sparse https://github.com/openwrt/packages.git /tmp/openwrt-packages-yq
+	git -C /tmp/openwrt-packages-yq sparse-checkout set utils/yq
+	mkdir -p feeds/packages/utils
+	cp -rf /tmp/openwrt-packages-yq/utils/yq feeds/packages/utils/
+	mkdir -p package/feeds/packages
+	ln -sfn ../../../feeds/packages/utils/yq package/feeds/packages/yq
+	rm -rf /tmp/openwrt-packages-yq
+fi
 UPDATE_PACKAGE "openclash" "vernesong/OpenClash" "master" "pkg"
 UPDATE_PACKAGE "passwall" "Openwrt-Passwall/openwrt-passwall" "main" "pkg"
 UPDATE_PACKAGE "passwall2" "Openwrt-Passwall/openwrt-passwall2" "main" "pkg"
