@@ -142,3 +142,14 @@ echo "✅ 网络优化参数已写入"
 sed -i 's/192.168.6.1/192.168.30.1/g' package/base-files/files/bin/config_generate
 
 echo "✅ SSH2 配置完成。"
+
+# 预置 Argon 为默认主题
+mkdir -p files/etc/uci-defaults
+cat > files/etc/uci-defaults/99-argon-default << 'EOF'
+#!/bin/sh
+uci set luci.main.mediaurlbase='/luci-static/argon'
+uci commit luci
+exit 0
+EOF
+chmod +x files/etc/uci-defaults/99-argon-default
+echo "✅ Argon 默认主题已预置"
